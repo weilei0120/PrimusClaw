@@ -199,6 +199,14 @@ const CONTROL_PATHS: RegExp[] = [
   /^(\.github\/|docs\/)?CODEOWNERS$/i,
   new RegExp(`^\\.github\\/(claw-review|${LEGACY_REPO_CONFIG_STEM})\\.ya?ml$`, "i"),
 ];
+/**
+ * Whether a path decides who controls the repository or what runs in its name: workflows and the actions they run, CODEOWNERS, this
+ * feature's own configuration, the files agents and the review take their instructions from, the licence. A change to one holds whatever the
+ * reviewer says, and coverage never lets one be concluded as part of a group, whatever its name looks like (a workflow called `unit-test.yml`).
+ */
+export function isControlPath(path: string): boolean {
+  return GOVERNANCE_PATHS.some((re) => re.test(path)) || CONTROL_PATHS.some((re) => re.test(path));
+}
 const AUTH_PATH = /(^|[/._-])(auth|authn|authz|rbac|iam|oauth|oidc|jwt|session|sessions|crypto|tls|sandbox|permission|permissions)([/._-]|$)/i;
 const SECRET_PATHS: RegExp[] = [
   /\.(pem|key|p12|pfx|jks|keystore)$/i,
